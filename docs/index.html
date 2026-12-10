@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍎 Blox Fruits 24/7 Live Stock & Restock Notifier</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --card: #11182d;
+      --border: #23325b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --purple: #c084fc;
+      --gold: #facc15;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.75rem 1rem 3.5rem;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .hero {
+      background: rgba(17, 24, 45, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem 1.6rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero h1 { font-size: 1.35rem; margin-bottom: 0.3rem; }
+    .hero p { color: var(--muted); font-size: 0.88rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(34,197,94,0.45);
+      color: #4ade80;
+      background: rgba(34,197,94,0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 8px var(--green);
+    }
+    .btn {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+    .btn:hover { opacity: 0.9; }
+    .alert-box {
+      display: none;
+      margin-bottom: 1.2rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(250,204,21,0.18), rgba(248,113,113,0.15));
+      border: 1px solid rgba(250,204,21,0.5);
+      color: #fef08a;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.2rem;
+    }
+    .board {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .bhead {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bhead.norm { background: linear-gradient(90deg, rgba(56,189,248,0.18), transparent); }
+    .bhead.mir { background: linear-gradient(90deg, rgba(192,132,252,0.22), transparent); }
+    .timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.32rem 0.7rem;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.4);
+      color: var(--gold);
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid rgba(35,50,91,0.5);
+    }
+    .row:last-child { border-bottom: none; }
+    .row.wish { background: rgba(250, 204, 21, 0.1); border-left: 3px solid var(--gold); }
+    .left { display: flex; align-items: center; gap: 0.75rem; }
+    .emo { font-size: 1.5rem; }
+    .name { font-weight: 600; font-size: 0.96rem; display: flex; align-items: center; gap: 0.45rem; }
+    .wish-tag {
+      font-size: 0.68rem;
+      background: rgba(250,204,21,0.22);
+      color: var(--gold);
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .rar { font-size: 0.75rem; font-weight: 600; }
+    .rar-common { color: #cbd5e1; }
+    .rar-uncommon { color: var(--blue); }
+    .rar-rare { color: var(--purple); }
+    .rar-legendary { color: var(--gold); }
+    .rar-mythical { color: var(--red); }
+    .right { text-align: right; }
+    .beli { font-weight: 700; color: #4ade80; font-size: 0.92rem; }
+    .robux { font-size: 0.75rem; color: var(--muted); }
+    .wish-card {
+      margin-top: 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem 1.3rem;
+    }
+    .wish-card h4 { font-size: 0.95rem; margin-bottom: 0.55rem; color: var(--gold); }
+    .wish-input {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .wish-input input {
+      flex: 1; min-width: 220px;
+      background: #0a0f1f; border: 1px solid var(--border); color: var(--text);
+      padding: 0.5rem 0.8rem; border-radius: 8px; font-size: 0.88rem;
+    }
+    .footer {
+      margin-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>🍎 Blox Fruits 24/7 Live Web & Restock Notifier</h1>
+        <p id="meta-line">Website Anti-Sleep 24 Jam • Memuat data stock terbaru...</p>
+        <div class="badges">
+          <span class="pill"><span class="dot"></span> 24/7 NEVER SLEEPS</span>
+          <span class="pill">📧 Email + 💬 WA + 📱 Telegram Ready</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn" onclick="enableBrowserNotif()">🔔 Aktifkan Bunyi Notif Browser</button>
+        <button class="btn" onclick="loadStock(true)">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <div id="wish-alert" class="alert-box"></div>
+
+    <div class="grid">
+      <div class="board">
+        <div class="bhead norm">
+          <h3>🏪 Normal Dealer Stock</h3>
+          <span class="timer" id="timer-normal">--:--:--</span>
+        </div>
+        <div id="list-normal"><div class="row">Memuat Normal Stock...</div></div>
+      </div>
+
+      <div class="board">
+        <div class="bhead mir">
+          <h3>🏝️ Mirage Island Stock</h3>
+          <span class="timer" id="timer-mirage">--:--:--</span>
+        </div>
+        <div id="list-mirage"><div class="row">Memuat Mirage Stock...</div></div>
+      </div>
+    </div>
+
+    <div class="wish-card">
+      <h4>🎯 Filter Highlight & Alarm Buah Incaran (Wishlist di Browser Ini)</h4>
+      <div class="wish-input">
+        <input id="wish-box" type="text" placeholder="Contoh: Kitsune, Dragon, Buddha, Portal, Dough, Light" />
+        <button class="btn" onclick="saveWishlist()">💾 Simpan Wishlist</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      Otomatis mengecek ulang setiap 45 detik & tepat saat countdown mencapai 00:00:00 • Tanpa Kartu Kredit • 100% Gratis
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_WISH = ["Kitsune", "Dragon", "Leopard", "Yeti", "Gas", "Dough", "Buddha", "Portal"];
+    let lastSig = "";
+
+    function getWishlist() {
+      const saved = localStorage.getItem("bf_wishlist");
+      return saved ? saved.split(",").map(s => s.trim()).filter(Boolean) : DEFAULT_WISH;
+    }
+
+    function saveWishlist() {
+      const val = document.getElementById("wish-box").value;
+      localStorage.setItem("bf_wishlist", val);
+      loadStock(false);
+    }
+
+    function enableBrowserNotif() {
+      if (!("Notification" in window)) {
+        alert("Browser ini tidak mendukung Web Notification.");
+        return;
+      }
+      Notification.requestPermission().then(p => {
+        if (p === "granted") {
+          new Notification("🍎 Notifikasi Browser Aktif!", {
+            body: "Web ini akan membunyikan notifikasi setiap kali stock Blox Fruits berubah!"
+          });
+        }
+      });
+    }
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+
+    function updateCountdowns() {
+      const now = new Date();
+      const secToday = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
+      const normLeft = 14400 - (secToday % 14400);
+      const mirLeft = 7200 - (secToday % 7200);
+
+      const fmt = (s) => `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+      document.getElementById("timer-normal").textContent = "⏳ " + fmt(normLeft);
+      document.getElementById("timer-mirage").textContent = "⏳ " + fmt(mirLeft);
+    }
+
+    function renderList(elId, items, wishSet) {
+      const el = document.getElementById(elId);
+      if (!items || !items.length) {
+        el.innerHTML = '<div class="row">Data sedang diperbarui...</div>';
+        return;
+      }
+      el.innerHTML = items.map(f => {
+        const isW = wishSet.has(f.name.toLowerCase());
+        return `
+          <div class="row ${isW ? 'wish' : ''}">
+            <div class="left">
+              <span class="emo">${f.emoji || '🍎'}</span>
+              <div>
+                <div class="name">${f.name} ${isW ? '<span class="wish-tag">🎯 WISHLIST</span>' : ''}</div>
+                <div class="rar rar-${(f.rarity || 'common').toLowerCase()}">${f.rarity || 'Common'}</div>
+              </div>
+            </div>
+            <div class="right">
+              <div class="beli">$${Number(f.beli || 0).toLocaleString()}</div>
+              <div class="robux">R$ ${Number(f.robux || 0).toLocaleString()}</div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function loadStock(manual) {
+      try {
+        const res = await fetch("./stock.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        const wish = getWishlist();
+        const wishSet = new Set(wish.map(w => w.toLowerCase()));
+
+        renderList("list-normal", data.normal, wishSet);
+        renderList("list-mirage", data.mirage, wishSet);
+
+        document.getElementById("meta-line").textContent =
+          `Diperbarui: ${data.updated_at || '-'} • Sumber: ${data.source || 'Live Tracker'}`;
+
+        const hits = [];
+        (data.normal || []).forEach(f => { if (wishSet.has(f.name.toLowerCase())) hits.push(`${f.name} (Normal)`); });
+        (data.mirage || []).forEach(f => { if (wishSet.has(f.name.toLowerCase())) hits.push(`${f.name} (Mirage)`); });
+
+        const alertEl = document.getElementById("wish-alert");
+        if (hits.length) {
+          alertEl.style.display = "block";
+          alertEl.textContent = "🚨🔥 BUAH WISHLIST SEDANG ADA DI SHOP: " + hits.join(" | ");
+        } else {
+          alertEl.style.display = "none";
+        }
+
+        const sig = JSON.stringify([data.normal?.map(x => x.name), data.mirage?.map(x => x.name)]);
+        if (lastSig && sig !== lastSig && "Notification" in window && Notification.permission === "granted") {
+          new Notification("🔔 Blox Fruits Shop Restock!", {
+            body: hits.length ? ("Wishlist muncul: " + hits.join(", ")) : "Daftar buah baru telah muncul di shop!"
+          });
+        }
+        lastSig = sig;
+      } catch (e) {
+        if (manual) alert("Gagal memuat stock.json: " + e);
+      }
+    }
+
+    document.getElementById("wish-box").value = getWishlist().join(", ");
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
+    loadStock(false);
+    setInterval(() => loadStock(false), 45000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "updated_at": "11 Dec 2026 • 00:46:13",
+  "updated_utc": "2026-12-10T16:46:13Z",
+  "source": "Vulcan Values",
+  "normal": [
+    {
+      "name": "Rocket",
+      "emoji": "🚀",
+      "rarity": "Common",
+      "beli": 5000,
+      "robux": 50
+    },
+    {
+      "name": "Spin",
+      "emoji": "🌀",
+      "rarity": "Common",
+      "beli": 7500,
+      "robux": 75
+    },
+    {
+      "name": "Ice",
+      "emoji": "❄️",
+      "rarity": "Uncommon",
+      "beli": 350000,
+      "robux": 750
+    },
+    {
+      "name": "Creation",
+      "emoji": "🧱",
+      "rarity": "Legendary",
+      "beli": 1400000,
+      "robux": 1750
+    },
+    {
+      "name": "Shadow",
+      "emoji": "🦇",
+      "rarity": "Mythical",
+      "beli": 2900000,
+      "robux": 2425
+    }
+  ],
+  "mirage": [
+    {
+      "name": "Rocket",
+      "emoji": "🚀",
+      "rarity": "Common",
+      "beli": 5000,
+      "robux": 50
+    },
+    {
+      "name": "Spin",
+      "emoji": "🌀",
+      "rarity": "Common",
+      "beli": 7500,
+      "robux": 75
+    },
+    {
+      "name": "Blade",
+      "emoji": "⚔️",
+      "rarity": "Common",
+      "beli": 30000,
+      "robux": 100
+    },
+    {
+      "name": "Spring",
+      "emoji": "🪀",
+      "rarity": "Common",
+      "beli": 60000,
+      "robux": 180
+    },
+    {
+      "name": "Spike",
+      "emoji": "🌵",
+      "rarity": "Common",
+      "beli": 180000,
+      "robux": 380
+    },
+    {
+      "name": "Dark",
+      "emoji": "🌑",
+      "rarity": "Uncommon",
+      "beli": 500000,
+      "robux": 950
+    },
+    {
+      "name": "Diamond",
+      "emoji": "💎",
+      "rarity": "Uncommon",
+      "beli": 600000,
+      "robux": 1000
+    }
+  ]
+}

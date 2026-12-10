@@ -1,10 +1,9 @@
-name: Blox Fruits Cloud Notifier (Manual Backup)
+name: Blox Fruits 24/7 Web & Multi-Notifier
 
 on:
-  # Catatan: Jadwal cron dimatikan agar tidak bentrok (berebut getUpdates) dengan Web Server 24/7 di Render/Koyeb.
-  # Jika suatu saat ingin kembali memakai GitHub Actions saja tanpa Web Server, hapus tanda '#' pada 2 baris schedule di bawah:
-  # schedule:
-  #   - cron: "*/5 * * * *"
+  # Jalan otomatis 24 jam penuh di server GitHub (TANPA KARTU KREDIT & TIDAK PERNAH TIDUR)
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -15,7 +14,7 @@ permissions:
   contents: write
 
 jobs:
-  check-stock:
+  check-and-update-web:
     runs-on: ubuntu-latest
     timeout-minutes: 3
 
@@ -28,22 +27,38 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run Blox Fruits Notifier (--once)
+      - name: Check Restock, Update Web JSON & Send Alerts (Email / WA / Tele)
         env:
+          # 1. Channel Telegram (Opsional - sudah Anda isi sebelumnya)
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+          # 2. Channel Email (Opsional - via Gmail App Password atau Resend.com tanpa kartu kredit)
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+
+          # 3. Channel WhatsApp (Opsional - via Fonnte WA Gateway atau CallMeBot gratis)
+          FONNTE_TOKEN: ${{ secrets.FONNTE_TOKEN }}
+          WHATSAPP_TARGET: ${{ secrets.WHATSAPP_TARGET }}
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+
+          # 4. Daftar Buah Highlight Wishlist
+          WISHLIST: ${{ secrets.WISHLIST }}
           HIDE_ALWAYS_IN_STOCK: "false"
         run: |
           python bot.py --once
 
-      - name: Save updated state (only when stock or wishlist changes)
+      - name: Publish updated stock to GitHub Pages Website (only when stock changes)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet state.json; then
-            git add state.json
-            git commit -m "chore(bot): update Blox Fruits stock/wishlist state [skip ci]"
+            git add state.json docs/stock.json
+            git commit -m "chore(web): update live Blox Fruits stock [skip ci]"
             git push
           else
-            echo "Tidak ada perubahan pada state.json (hemat commit)."
+            echo "Stock belum berubah (hemat commit)."
           fi

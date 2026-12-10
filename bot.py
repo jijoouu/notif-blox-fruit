@@ -34,6 +34,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
+from multi_notifier import notify_extra_channels
 from stock_fetcher import (
     FRUIT_CATALOG,
     FruitItem,
@@ -560,14 +561,49 @@ def _sync_dashboard_stock(stock: ShopStock, subscribers: List[str]) -> None:
     )
 
 
+def _export_static_web_json(stock: ShopStock) -> None:
+    """Menulis docs/stock.json agar Website GitHub Pages (24/7 Never Sleeps) selalu menampilkan data terbaru."""
+    docs_dir = BASE_DIR / "docs"
+    docs_dir.mkdir(exist_ok=True)
+    payload = {
+        "updated_at": datetime.now().strftime("%d %b %Y • %H:%M:%S"),
+        "updated_utc": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": stock.source,
+        "normal": [
+            {
+                "name": f.name,
+                "emoji": f.emoji,
+                "rarity": f.rarity,
+                "beli": f.beli,
+                "robux": f.robux,
+            }
+            for f in stock.normal
+        ],
+        "mirage": [
+            {
+                "name": f.name,
+                "emoji": f.emoji,
+                "rarity": f.rarity,
+                "beli": f.beli,
+                "robux": f.robux,
+            }
+            for f in stock.mirage
+        ],
+    }
+    (docs_dir / "stock.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+
 def check_and_broadcast_stock(
-    bot: TelegramBotClient,
+    bot: Optional[TelegramBotClient],
     state: Dict[str, Any],
     hide_always_in_stock: bool,
 ) -> None:
     subscribers: List[str] = [str(x) for x in state.get("subscribers", [])]
     stock = fetch_best_stock()
     _sync_dashboard_stock(stock, subscribers)
+    _export_static_web_json(stock)
 
     curr_normal_sig = stock.normal_signature()
     curr_mirage_sig = stock.mirage_signature()
@@ -587,13 +623,24 @@ def check_and_broadcast_stock(
         )
         for cid in subscribers:
             wishlist = get_user_wishlist(state, cid)
-            msg = build_stock_message(
-                stock,
-                wishlist=wishlist,
-                header_title="🟢 BOT AKTIF — LIVE STOCK SAAT INI",
-                hide_always_in_stock=hide_always_in_stock,
-            )
-            bot.send_message(cid, msg)
+            if bot is not None:
+                msg = build_stock_message(
+                    stock,
+                    wishlist=wishlist,
+                    header_title="🟢 WEB NOTIFIER AKTIF — LIVE STOCK SAAT INI",
+                    hide_always_in_stock=hide_always_in_stock,
+                )
+                bot.send_message(cid, msg)
+        env_wish = [
+            x.strip()
+            for x in os.getenv("WISHLIST", "").split(",")
+            if x.strip()
+        ] or DEFAULT_WISHLIST
+        notify_extra_channels(
+            stock,
+            wishlist=env_wish,
+            header_title="🟢 WEB NOTIFIER AKTIF — LIVE STOCK SAAT INI",
+        )
         return
 
     normal_changed = bool(curr_normal_sig) and (curr_normal_sig != prev_normal_sig)
@@ -623,10 +670,18 @@ def check_and_broadcast_stock(
         curr_mirage_sig,
     )
 
-    if not subscribers:
-        logger.warning(
-            "Stock berubah, tetapi belum ada Chat ID yang terdaftar! Buka bot Anda di Telegram lalu kirim /start."
+    # Kirim ke Email & WhatsApp (jika dikonfigurasi, tetap terkirim walaupun tanpa Telegram Bot!)
+    primary_wishlist = (
+        get_user_wishlist(state, subscribers[0])
+        if subscribers
+        else (
+            [x.strip() for x in os.getenv("WISHLIST", "").split(",") if x.strip()]
+            or DEFAULT_WISHLIST
         )
+    )
+    notify_extra_channels(stock, wishlist=primary_wishlist, header_title=header)
+
+    if bot is None or not subscribers:
         return
 
     for cid in subscribers:
@@ -735,33 +790,49 @@ def main() -> int:
         return run_dry_test(hide_always)
 
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    if not token or token == "ISI_TOKEN_BOT_ANDA_DISINI":
+    has_telegram = bool(token and token != "ISI_TOKEN_BOT_ANDA_DISINI")
+    has_email = bool(
+        os.getenv("EMAIL_TO", "").strip()
+        and (
+            os.getenv("GMAIL_APP_PASSWORD", "").strip()
+            or os.getenv("RESEND_API_KEY", "").strip()
+        )
+    )
+    has_wa = bool(
+        (os.getenv("CALLMEBOT_PHONE", "").strip() and os.getenv("CALLMEBOT_APIKEY", "").strip())
+        or (os.getenv("FONNTE_TOKEN", "").strip() and os.getenv("WHATSAPP_TARGET", "").strip())
+    )
+
+    if not (has_telegram or has_email or has_wa or args.once):
         print(
-            "❌ TELEGRAM_BOT_TOKEN belum diisi!\n"
-            "1. Salin file '.env.example' menjadi '.env' (atau isi GitHub Secret TELEGRAM_BOT_TOKEN)\n"
-            "2. Buka Telegram, cari @BotFather, ketik /newbot untuk membuat bot gratis\n"
-            "3. Masukkan token dari @BotFather ke TELEGRAM_BOT_TOKEN\n"
-            "4. Jalankan ulang: python bot.py"
+            "❌ Belum ada channel notifikasi yang diisi di .env!\n"
+            "Isi minimal salah satu channel berikut di file .env:\n"
+            "  • Email    : EMAIL_TO + GMAIL_USER + GMAIL_APP_PASSWORD (atau RESEND_API_KEY)\n"
+            "  • WhatsApp : FONNTE_TOKEN + WHATSAPP_TARGET (atau CALLMEBOT_PHONE + CALLMEBOT_APIKEY)\n"
+            "  • Telegram : TELEGRAM_BOT_TOKEN"
         )
         return 1
 
     default_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip() or None
     check_interval = max(20, int(os.getenv("CHECK_INTERVAL_SECONDS", "60")))
-
-    bot = TelegramBotClient(token)
-    try:
-        me = bot.get_me()
-    except Exception as exc:
-        logger.error("Token Telegram tidak valid atau koneksi gagal: %s", exc)
-        return 1
-
-    bot_username = me.get("username", "UnknownBot")
     state = load_state(default_chat_id=default_chat_id)
-    logger.info("🤖 Bot Telegram terhubung sebagai @%s", bot_username)
+
+    bot: Optional[TelegramBotClient] = None
+    bot_username = "WebOnlyMode"
+    if has_telegram:
+        bot = TelegramBotClient(token)
+        try:
+            me = bot.get_me()
+            bot_username = me.get("username", "UnknownBot")
+            logger.info("🤖 Telegram Notifier aktif (@%s)", bot_username)
+        except Exception as exc:
+            logger.warning("Telegram dilewati (token tidak valid / gagal konek): %s", exc)
+            bot = None
 
     # === MODE CLOUD / GITHUB ACTIONS (--once) ===
     if args.once:
-        process_pending_updates(bot=bot, state=state, hide_always=hide_always, poll_timeout=0)
+        if bot is not None:
+            process_pending_updates(bot=bot, state=state, hide_always=hide_always, poll_timeout=0)
         try:
             check_and_broadcast_stock(
                 bot=bot,
@@ -771,10 +842,11 @@ def main() -> int:
         except Exception as exc:
             logger.error("Gagal mengecek stock di mode --once: %s", exc)
             return 1
-        logger.info("✅ Siklus Cloud (--once) selesai dengan sukses.")
+        logger.info("✅ Siklus Cloud (--once) & update Website docs/stock.json selesai.")
         return 0
 
-    bot.set_commands()
+    if bot is not None:
+        bot.set_commands()
     update_web_status(
         bot_username=bot_username,
         subscribers_count=len(state.get("subscribers", [])),
@@ -796,8 +868,11 @@ def main() -> int:
 
     try:
         while True:
-            # 1. Cek pesan/perintah masuk dari user di Telegram (long polling 5 detik agar responsif)
-            process_pending_updates(bot=bot, state=state, hide_always=hide_always, poll_timeout=5)
+            # 1. Cek pesan/perintah masuk dari user di Telegram (jika Telegram diaktifkan)
+            if bot is not None:
+                process_pending_updates(bot=bot, state=state, hide_always=hide_always, poll_timeout=5)
+            else:
+                time.sleep(5)
 
             # 2. Cek pergantian stock sesuai interval (default tiap 60 detik)
             now_ts = time.time()
