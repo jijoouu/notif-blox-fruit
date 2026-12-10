@@ -11,7 +11,8 @@
       "Gas",
       "Dough",
       "Buddha",
-      "Portal"
+      "Portal",
+      "Venom"
     ]
   },
   "last_normal_sig": [
@@ -26,5 +27,5 @@
     "Spike",
     "Spring"
   ],
-  "last_update_id": 219235890
+  "last_update_id": 219235894
 }
