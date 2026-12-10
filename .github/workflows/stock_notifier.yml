@@ -1,13 +1,12 @@
-name: Blox Fruits Cloud Notifier
+name: Blox Fruits Cloud Notifier (Manual Backup)
 
 on:
-  # Jalan otomatis setiap 5 menit (24 jam penuh walaupun laptop/PC dimatikan)
-  schedule:
-    - cron: "*/5 * * * *"
-  # Bisa juga dipicu manual kapan saja lewat tombol "Run workflow" di tab Actions GitHub
+  # Catatan: Jadwal cron dimatikan agar tidak bentrok (berebut getUpdates) dengan Web Server 24/7 di Render/Koyeb.
+  # Jika suatu saat ingin kembali memakai GitHub Actions saja tanpa Web Server, hapus tanda '#' pada 2 baris schedule di bawah:
+  # schedule:
+  #   - cron: "*/5 * * * *"
   workflow_dispatch:
 
-# Mencegah 2 jadwal jalan bertabrakan bersamaan
 concurrency:
   group: blox-fruits-stock-check
   cancel-in-progress: false

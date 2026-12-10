@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: notif-blox-fruit
+    runtime: python
+    plan: free
+    buildCommand: "echo 'Zero external dependencies - pure Python stdlib'"
+    startCommand: "python bot.py"
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        value: "8432840408"
+      - key: CHECK_INTERVAL_SECONDS
+        value: "60"
+      - key: HIDE_ALWAYS_IN_STOCK
+        value: "false"

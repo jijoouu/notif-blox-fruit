@@ -41,6 +41,7 @@ from stock_fetcher import (
     fetch_best_stock,
     get_next_reset_countdowns,
 )
+from web_server import start_background_web_server, update_web_status
 
 BASE_DIR = Path(__file__).resolve().parent
 STATE_FILE = BASE_DIR / "state.json"
@@ -507,7 +508,7 @@ def handle_command(
                 lines.append(f"\n<b>{rar}:</b>\n" + ", ".join(by_rarity[rar]))
         bot.send_message(chat_id, "\n".join(lines))
 
-    elif cmd == "/help":
+    elif cmd in ("/help", "/menu"):
         help_msg = (
             "📖 <b>PANDUAN BOT NOTIF BLOX FRUITS</b>\n\n"
             "Bot ini otomatis mengecek <b>Normal Dealer</b> (reset tiap 4 jam) dan "
@@ -524,6 +525,39 @@ def handle_command(
             "• /stop — Matikan notifikasi otomatis"
         )
         bot.send_message(chat_id, help_msg)
+    else:
+        bot.send_message(
+            chat_id,
+            f"👋 Halo <b>{html.escape(user_name)}</b>! Ketik /stock untuk cek buah sekarang atau /help untuk daftar perintah.",
+        )
+
+
+def _sync_dashboard_stock(stock: ShopStock, subscribers: List[str]) -> None:
+    update_web_status(
+        last_check_at=datetime.now().strftime("%d %b %Y • %H:%M:%S"),
+        source=stock.source,
+        subscribers_count=len(subscribers),
+        normal_stock=[
+            {
+                "name": f.name,
+                "emoji": f.emoji,
+                "rarity": f.rarity,
+                "beli": f.beli,
+                "robux": f.robux,
+            }
+            for f in stock.normal
+        ],
+        mirage_stock=[
+            {
+                "name": f.name,
+                "emoji": f.emoji,
+                "rarity": f.rarity,
+                "beli": f.beli,
+                "robux": f.robux,
+            }
+            for f in stock.mirage
+        ],
+    )
 
 
 def check_and_broadcast_stock(
@@ -533,6 +567,7 @@ def check_and_broadcast_stock(
 ) -> None:
     subscribers: List[str] = [str(x) for x in state.get("subscribers", [])]
     stock = fetch_best_stock()
+    _sync_dashboard_stock(stock, subscribers)
 
     curr_normal_sig = stock.normal_signature()
     curr_mirage_sig = stock.mirage_signature()
@@ -652,8 +687,8 @@ def process_pending_updates(
                 or chat.get("title")
                 or "Player"
             )
-            if chat_id and text.startswith("/"):
-                logger.info("Perintah diterima dari %s (%s): %s", user_name, chat_id, text)
+            if chat_id and text:
+                logger.info("Pesan diterima dari %s (%s): %s", user_name, chat_id, text)
                 handle_command(
                     bot=bot,
                     state=state,
@@ -682,6 +717,11 @@ def main() -> int:
         "--once",
         action="store_true",
         help="Mode Cloud / GitHub Actions: proses perintah masuk + cek pergantian stock 1x lalu selesai",
+    )
+    parser.add_argument(
+        "--no-web",
+        action="store_true",
+        help="Matikan built-in HTTP web server (hanya jalankan bot Telegram)",
     )
     args = parser.parse_args()
 
@@ -735,6 +775,15 @@ def main() -> int:
         return 0
 
     bot.set_commands()
+    update_web_status(
+        bot_username=bot_username,
+        subscribers_count=len(state.get("subscribers", [])),
+    )
+
+    if not args.no_web:
+        web_port = int(os.getenv("PORT", "8080"))
+        start_background_web_server(port=web_port)
+
     if state.get("subscribers"):
         logger.info("📬 Subscriber terdaftar: %s", ", ".join(map(str, state["subscribers"])))
     else:
