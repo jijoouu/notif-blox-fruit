@@ -1,0 +1,3 @@
+# Tidak membutuhkan library eksternal!
+# Program menggunakan 100% Python Standard Library (urllib, json, re, html)
+# sehingga bisa langsung dijalankan dengan Python 3.9+ tanpa perlu `pip install`.

@@ -1,0 +1,50 @@
+name: Blox Fruits Cloud Notifier
+
+on:
+  # Jalan otomatis setiap 5 menit (24 jam penuh walaupun laptop/PC dimatikan)
+  schedule:
+    - cron: "*/5 * * * *"
+  # Bisa juga dipicu manual kapan saja lewat tombol "Run workflow" di tab Actions GitHub
+  workflow_dispatch:
+
+# Mencegah 2 jadwal jalan bertabrakan bersamaan
+concurrency:
+  group: blox-fruits-stock-check
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check-stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Blox Fruits Notifier (--once)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HIDE_ALWAYS_IN_STOCK: "false"
+        run: |
+          python bot.py --once
+
+      - name: Save updated state (only when stock or wishlist changes)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet state.json; then
+            git add state.json
+            git commit -m "chore(bot): update Blox Fruits stock/wishlist state [skip ci]"
+            git push
+          else
+            echo "Tidak ada perubahan pada state.json (hemat commit)."
+          fi
