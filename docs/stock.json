@@ -1,6 +1,6 @@
 {
-  "updated_at": "12 Dec 2026 • 01:33:07",
-  "updated_utc": "2026-12-12T01:33:07Z",
+  "updated_at": "12 Dec 2026 • 16:00:43",
+  "updated_utc": "2026-12-12T16:00:43Z",
   "source": "Vulcan Values",
   "normal": [
     {
@@ -18,18 +18,11 @@
       "robux": 75
     },
     {
-      "name": "Smoke",
-      "emoji": "💨",
-      "rarity": "Common",
-      "beli": 100000,
-      "robux": 250
-    },
-    {
-      "name": "Flame",
-      "emoji": "🔥",
-      "rarity": "Uncommon",
-      "beli": 250000,
-      "robux": 550
+      "name": "Light",
+      "emoji": "✨",
+      "rarity": "Rare",
+      "beli": 650000,
+      "robux": 1100
     }
   ],
   "mirage": [
@@ -55,25 +48,11 @@
       "robux": 100
     },
     {
-      "name": "Smoke",
-      "emoji": "💨",
+      "name": "Bomb",
+      "emoji": "💣",
       "rarity": "Common",
-      "beli": 100000,
-      "robux": 250
-    },
-    {
-      "name": "Spike",
-      "emoji": "🌵",
-      "rarity": "Common",
-      "beli": 180000,
-      "robux": 380
-    },
-    {
-      "name": "Flame",
-      "emoji": "🔥",
-      "rarity": "Uncommon",
-      "beli": 250000,
-      "robux": 550
+      "beli": 80000,
+      "robux": 220
     },
     {
       "name": "Eagle",
@@ -83,25 +62,18 @@
       "robux": 975
     },
     {
-      "name": "Magma",
-      "emoji": "🌋",
+      "name": "Light",
+      "emoji": "✨",
       "rarity": "Rare",
-      "beli": 960000,
-      "robux": 1300
+      "beli": 650000,
+      "robux": 1100
     },
     {
-      "name": "Dough",
-      "emoji": "🍩",
+      "name": "Mammoth",
+      "emoji": "🦣",
       "rarity": "Mythical",
-      "beli": 2800000,
-      "robux": 2400
-    },
-    {
-      "name": "Yeti",
-      "emoji": "🦍",
-      "rarity": "Mythical",
-      "beli": 5000000,
-      "robux": 3000
+      "beli": 2700000,
+      "robux": 2350
     }
   ]
 }
