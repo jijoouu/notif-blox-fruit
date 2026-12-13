@@ -15,17 +15,16 @@
     ]
   },
   "last_normal_sig": [
-    "Blade",
-    "Dark",
-    "Flame",
-    "Smoke"
+    "Bomb",
+    "Eagle",
+    "Flame"
   ],
   "last_mirage_sig": [
     "Blade",
-    "Bomb",
-    "Eagle",
+    "Dark",
+    "Quake",
     "Sand",
-    "Spike"
+    "Spring"
   ],
   "last_update_id": 219235902
 }
