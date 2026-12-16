@@ -1,6 +1,6 @@
 {
-  "updated_at": "15 Dec 2026 • 07:05:09",
-  "updated_utc": "2026-12-15T07:05:09Z",
+  "updated_at": "16 Dec 2026 • 02:53:53",
+  "updated_utc": "2026-12-16T02:53:53Z",
   "source": "Vulcan Values",
   "normal": [
     {
@@ -18,25 +18,25 @@
       "robux": 75
     },
     {
-      "name": "Bomb",
-      "emoji": "💣",
+      "name": "Blade",
+      "emoji": "⚔️",
       "rarity": "Common",
-      "beli": 80000,
-      "robux": 220
+      "beli": 30000,
+      "robux": 100
     },
     {
-      "name": "Spike",
-      "emoji": "🌵",
+      "name": "Spring",
+      "emoji": "🪀",
       "rarity": "Common",
-      "beli": 180000,
-      "robux": 380
+      "beli": 60000,
+      "robux": 180
     },
     {
-      "name": "Magma",
-      "emoji": "🌋",
+      "name": "Rubber",
+      "emoji": "🥊",
       "rarity": "Rare",
-      "beli": 960000,
-      "robux": 1300
+      "beli": 750000,
+      "robux": 1200
     }
   ],
   "mirage": [
@@ -62,11 +62,18 @@
       "robux": 100
     },
     {
-      "name": "Spike",
-      "emoji": "🌵",
+      "name": "Bomb",
+      "emoji": "💣",
       "rarity": "Common",
-      "beli": 180000,
-      "robux": 380
+      "beli": 80000,
+      "robux": 220
+    },
+    {
+      "name": "Smoke",
+      "emoji": "💨",
+      "rarity": "Common",
+      "beli": 100000,
+      "robux": 250
     },
     {
       "name": "Flame",
@@ -88,13 +95,6 @@
       "rarity": "Legendary",
       "beli": 1000000,
       "robux": 1500
-    },
-    {
-      "name": "Spider",
-      "emoji": "🕷️",
-      "rarity": "Legendary",
-      "beli": 1500000,
-      "robux": 1800
     }
   ]
 }
