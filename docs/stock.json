@@ -1,6 +1,6 @@
 {
-  "updated_at": "17 Dec 2026 • 01:59:27",
-  "updated_utc": "2026-12-17T01:59:27Z",
+  "updated_at": "17 Dec 2026 • 08:05:43",
+  "updated_utc": "2026-12-17T08:05:43Z",
   "source": "Vulcan Values",
   "normal": [
     {
@@ -18,25 +18,18 @@
       "robux": 75
     },
     {
-      "name": "Light",
-      "emoji": "✨",
-      "rarity": "Rare",
-      "beli": 650000,
-      "robux": 1100
+      "name": "Smoke",
+      "emoji": "💨",
+      "rarity": "Common",
+      "beli": 100000,
+      "robux": 250
     },
     {
-      "name": "Spider",
-      "emoji": "🕷️",
+      "name": "Phoenix",
+      "emoji": "🐦‍🔥",
       "rarity": "Legendary",
-      "beli": 1500000,
-      "robux": 1800
-    },
-    {
-      "name": "Mammoth",
-      "emoji": "🦣",
-      "rarity": "Mythical",
-      "beli": 2700000,
-      "robux": 2350
+      "beli": 1800000,
+      "robux": 2000
     }
   ],
   "mirage": [
@@ -69,18 +62,18 @@
       "robux": 180
     },
     {
-      "name": "Spike",
-      "emoji": "🌵",
-      "rarity": "Common",
-      "beli": 180000,
-      "robux": 380
+      "name": "Sand",
+      "emoji": "🏜️",
+      "rarity": "Uncommon",
+      "beli": 420000,
+      "robux": 850
     },
     {
-      "name": "Eagle",
-      "emoji": "🦅",
-      "rarity": "Uncommon",
-      "beli": 550000,
-      "robux": 975
+      "name": "Quake",
+      "emoji": "🌊",
+      "rarity": "Legendary",
+      "beli": 1000000,
+      "robux": 1500
     },
     {
       "name": "Creation",
@@ -90,11 +83,11 @@
       "robux": 1750
     },
     {
-      "name": "Portal",
-      "emoji": "🌀",
-      "rarity": "Legendary",
-      "beli": 1900000,
-      "robux": 2000
+      "name": "Gas",
+      "emoji": "🧪",
+      "rarity": "Mythical",
+      "beli": 3200000,
+      "robux": 2500
     }
   ]
 }
