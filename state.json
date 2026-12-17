@@ -15,16 +15,17 @@
     ]
   },
   "last_normal_sig": [
-    "Bomb",
-    "Creation"
+    "Light",
+    "Mammoth",
+    "Spider"
   ],
   "last_mirage_sig": [
     "Blade",
-    "Bomb",
-    "Light",
-    "Quake",
-    "Smoke",
-    "Spider"
+    "Creation",
+    "Eagle",
+    "Portal",
+    "Spike",
+    "Spring"
   ],
   "last_update_id": 219235902
 }
