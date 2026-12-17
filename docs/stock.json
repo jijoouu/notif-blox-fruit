@@ -1,66 +1,8 @@
 {
-  "updated_at": "17 Dec 2026 • 15:00:20",
-  "updated_utc": "2026-12-17T15:00:20Z",
+  "updated_at": "17 Dec 2026 • 19:33:37",
+  "updated_utc": "2026-12-17T19:33:37Z",
   "source": "Vulcan Values",
   "normal": [
-    {
-      "name": "Rocket",
-      "emoji": "🚀",
-      "rarity": "Common",
-      "beli": 5000,
-      "robux": 50
-    },
-    {
-      "name": "Spin",
-      "emoji": "🌀",
-      "rarity": "Common",
-      "beli": 7500,
-      "robux": 75
-    },
-    {
-      "name": "Bomb",
-      "emoji": "💣",
-      "rarity": "Common",
-      "beli": 80000,
-      "robux": 220
-    },
-    {
-      "name": "Flame",
-      "emoji": "🔥",
-      "rarity": "Uncommon",
-      "beli": 250000,
-      "robux": 550
-    },
-    {
-      "name": "Sand",
-      "emoji": "🏜️",
-      "rarity": "Uncommon",
-      "beli": 420000,
-      "robux": 850
-    },
-    {
-      "name": "Dark",
-      "emoji": "🌑",
-      "rarity": "Uncommon",
-      "beli": 500000,
-      "robux": 950
-    },
-    {
-      "name": "Eagle",
-      "emoji": "🦅",
-      "rarity": "Uncommon",
-      "beli": 550000,
-      "robux": 975
-    },
-    {
-      "name": "Light",
-      "emoji": "✨",
-      "rarity": "Rare",
-      "beli": 650000,
-      "robux": 1100
-    }
-  ],
-  "mirage": [
     {
       "name": "Rocket",
       "emoji": "🚀",
@@ -83,11 +25,11 @@
       "robux": 100
     },
     {
-      "name": "Spring",
-      "emoji": "🪀",
-      "rarity": "Common",
-      "beli": 60000,
-      "robux": 180
+      "name": "Sand",
+      "emoji": "🏜️",
+      "rarity": "Uncommon",
+      "beli": 420000,
+      "robux": 850
     },
     {
       "name": "Eagle",
@@ -97,25 +39,48 @@
       "robux": 975
     },
     {
-      "name": "Magma",
-      "emoji": "🌋",
+      "name": "Rubber",
+      "emoji": "🥊",
       "rarity": "Rare",
-      "beli": 960000,
-      "robux": 1300
+      "beli": 750000,
+      "robux": 1200
     },
     {
-      "name": "Phoenix",
-      "emoji": "🐦‍🔥",
+      "name": "Buddha",
+      "emoji": "🧘",
       "rarity": "Legendary",
-      "beli": 1800000,
-      "robux": 2000
+      "beli": 1200000,
+      "robux": 1650
+    }
+  ],
+  "mirage": [
+    {
+      "name": "Rocket",
+      "emoji": "🚀",
+      "rarity": "Common",
+      "beli": 5000,
+      "robux": 50
     },
     {
-      "name": "Gravity",
-      "emoji": "☄️",
-      "rarity": "Mythical",
-      "beli": 2500000,
-      "robux": 2300
+      "name": "Spin",
+      "emoji": "🌀",
+      "rarity": "Common",
+      "beli": 7500,
+      "robux": 75
+    },
+    {
+      "name": "Flame",
+      "emoji": "🔥",
+      "rarity": "Uncommon",
+      "beli": 250000,
+      "robux": 550
+    },
+    {
+      "name": "Eagle",
+      "emoji": "🦅",
+      "rarity": "Uncommon",
+      "beli": 550000,
+      "robux": 975
     }
   ]
 }
