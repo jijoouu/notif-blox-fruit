@@ -1,6 +1,6 @@
 {
-  "updated_at": "17 Dec 2026 • 19:33:37",
-  "updated_utc": "2026-12-17T19:33:37Z",
+  "updated_at": "17 Dec 2026 • 22:59:57",
+  "updated_utc": "2026-12-17T22:59:57Z",
   "source": "Vulcan Values",
   "normal": [
     {
@@ -25,32 +25,18 @@
       "robux": 100
     },
     {
-      "name": "Sand",
-      "emoji": "🏜️",
-      "rarity": "Uncommon",
-      "beli": 420000,
-      "robux": 850
+      "name": "Spike",
+      "emoji": "🌵",
+      "rarity": "Common",
+      "beli": 180000,
+      "robux": 380
     },
     {
-      "name": "Eagle",
-      "emoji": "🦅",
-      "rarity": "Uncommon",
-      "beli": 550000,
-      "robux": 975
-    },
-    {
-      "name": "Rubber",
-      "emoji": "🥊",
-      "rarity": "Rare",
-      "beli": 750000,
-      "robux": 1200
-    },
-    {
-      "name": "Buddha",
-      "emoji": "🧘",
+      "name": "Love",
+      "emoji": "💖",
       "rarity": "Legendary",
-      "beli": 1200000,
-      "robux": 1650
+      "beli": 1300000,
+      "robux": 1700
     }
   ],
   "mirage": [
@@ -69,6 +55,13 @@
       "robux": 75
     },
     {
+      "name": "Smoke",
+      "emoji": "💨",
+      "rarity": "Common",
+      "beli": 100000,
+      "robux": 250
+    },
+    {
       "name": "Flame",
       "emoji": "🔥",
       "rarity": "Uncommon",
@@ -76,11 +69,32 @@
       "robux": 550
     },
     {
-      "name": "Eagle",
-      "emoji": "🦅",
+      "name": "Ice",
+      "emoji": "❄️",
       "rarity": "Uncommon",
-      "beli": 550000,
-      "robux": 975
+      "beli": 350000,
+      "robux": 750
+    },
+    {
+      "name": "Dark",
+      "emoji": "🌑",
+      "rarity": "Uncommon",
+      "beli": 500000,
+      "robux": 950
+    },
+    {
+      "name": "Rubber",
+      "emoji": "🥊",
+      "rarity": "Rare",
+      "beli": 750000,
+      "robux": 1200
+    },
+    {
+      "name": "Ghost",
+      "emoji": "👻",
+      "rarity": "Rare",
+      "beli": 940000,
+      "robux": 1275
     }
   ]
 }
