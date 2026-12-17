@@ -15,15 +15,19 @@
     ]
   },
   "last_normal_sig": [
-    "Phoenix",
-    "Smoke"
+    "Bomb",
+    "Dark",
+    "Eagle",
+    "Flame",
+    "Light",
+    "Sand"
   ],
   "last_mirage_sig": [
     "Blade",
-    "Creation",
-    "Gas",
-    "Quake",
-    "Sand",
+    "Eagle",
+    "Gravity",
+    "Magma",
+    "Phoenix",
     "Spring"
   ],
   "last_update_id": 219235902
