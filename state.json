@@ -17,16 +17,19 @@
   "last_normal_sig": [
     "Blade",
     "Bomb",
-    "Rubber",
-    "Smoke"
+    "Dark",
+    "Diamond",
+    "Flame",
+    "Ghost",
+    "Love"
   ],
   "last_mirage_sig": [
     "Blade",
-    "Eagle",
+    "Bomb",
+    "Creation",
+    "Dark",
     "Flame",
-    "Light",
-    "Rubber",
-    "Smoke"
+    "Rubber"
   ],
   "last_update_id": 219235902
 }
