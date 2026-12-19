@@ -15,16 +15,15 @@
     ]
   },
   "last_normal_sig": [
-    "Dough",
-    "Rubber",
-    "Sound"
-  ],
-  "last_mirage_sig": [
-    "Diamond",
-    "Gas",
-    "Quake",
+    "Dark",
+    "Light",
     "Sand",
     "Smoke"
+  ],
+  "last_mirage_sig": [
+    "Blade",
+    "Creation",
+    "Dark"
   ],
   "last_update_id": 219235902
 }
