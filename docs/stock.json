@@ -1,6 +1,6 @@
 {
-  "updated_at": "22 Dec 2026 • 01:44:28",
-  "updated_utc": "2026-12-22T01:44:28Z",
+  "updated_at": "22 Dec 2026 • 07:58:04",
+  "updated_utc": "2026-12-22T07:58:04Z",
   "source": "Vulcan Values",
   "normal": [
     {
@@ -18,32 +18,39 @@
       "robux": 75
     },
     {
-      "name": "Blade",
-      "emoji": "⚔️",
+      "name": "Spring",
+      "emoji": "🪀",
       "rarity": "Common",
-      "beli": 30000,
-      "robux": 100
+      "beli": 60000,
+      "robux": 180
     },
     {
-      "name": "Ice",
-      "emoji": "❄️",
+      "name": "Bomb",
+      "emoji": "💣",
+      "rarity": "Common",
+      "beli": 80000,
+      "robux": 220
+    },
+    {
+      "name": "Flame",
+      "emoji": "🔥",
       "rarity": "Uncommon",
-      "beli": 350000,
-      "robux": 750
+      "beli": 250000,
+      "robux": 550
     },
     {
-      "name": "Dark",
-      "emoji": "🌑",
+      "name": "Eagle",
+      "emoji": "🦅",
       "rarity": "Uncommon",
-      "beli": 500000,
-      "robux": 950
+      "beli": 550000,
+      "robux": 975
     },
     {
-      "name": "Ghost",
-      "emoji": "👻",
-      "rarity": "Rare",
-      "beli": 940000,
-      "robux": 1275
+      "name": "Creation",
+      "emoji": "🧱",
+      "rarity": "Legendary",
+      "beli": 1400000,
+      "robux": 1750
     }
   ],
   "mirage": [
@@ -69,25 +76,25 @@
       "robux": 100
     },
     {
-      "name": "Flame",
-      "emoji": "🔥",
+      "name": "Dark",
+      "emoji": "🌑",
       "rarity": "Uncommon",
-      "beli": 250000,
-      "robux": 550
+      "beli": 500000,
+      "robux": 950
     },
     {
-      "name": "Eagle",
-      "emoji": "🦅",
-      "rarity": "Uncommon",
-      "beli": 550000,
-      "robux": 975
-    },
-    {
-      "name": "Ghost",
-      "emoji": "👻",
+      "name": "Rubber",
+      "emoji": "🥊",
       "rarity": "Rare",
-      "beli": 940000,
-      "robux": 1275
+      "beli": 750000,
+      "robux": 1200
+    },
+    {
+      "name": "Buddha",
+      "emoji": "🧘",
+      "rarity": "Legendary",
+      "beli": 1200000,
+      "robux": 1650
     },
     {
       "name": "Love",
