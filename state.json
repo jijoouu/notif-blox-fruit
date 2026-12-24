@@ -15,13 +15,16 @@
     ]
   },
   "last_normal_sig": [
-    "Bomb",
-    "Flame"
-  ],
-  "last_mirage_sig": [
     "Dark",
     "Eagle",
     "Light",
+    "Smoke"
+  ],
+  "last_mirage_sig": [
+    "Dark",
+    "Diamond",
+    "Flame",
+    "Quake",
     "Rubber",
     "Smoke",
     "Spike"
