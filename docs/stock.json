@@ -1,45 +1,8 @@
 {
-  "updated_at": "25 Dec 2026 • 10:56:23",
-  "updated_utc": "2026-12-25T10:56:23Z",
+  "updated_at": "25 Dec 2026 • 17:26:57",
+  "updated_utc": "2026-12-25T17:26:57Z",
   "source": "Vulcan Values",
   "normal": [
-    {
-      "name": "Rocket",
-      "emoji": "🚀",
-      "rarity": "Common",
-      "beli": 5000,
-      "robux": 50
-    },
-    {
-      "name": "Spin",
-      "emoji": "🌀",
-      "rarity": "Common",
-      "beli": 7500,
-      "robux": 75
-    },
-    {
-      "name": "Spike",
-      "emoji": "🌵",
-      "rarity": "Common",
-      "beli": 180000,
-      "robux": 380
-    },
-    {
-      "name": "Light",
-      "emoji": "✨",
-      "rarity": "Rare",
-      "beli": 650000,
-      "robux": 1100
-    },
-    {
-      "name": "Creation",
-      "emoji": "🧱",
-      "rarity": "Legendary",
-      "beli": 1400000,
-      "robux": 1750
-    }
-  ],
-  "mirage": [
     {
       "name": "Rocket",
       "emoji": "🚀",
@@ -67,27 +30,57 @@
       "rarity": "Common",
       "beli": 60000,
       "robux": 180
+    }
+  ],
+  "mirage": [
+    {
+      "name": "Rocket",
+      "emoji": "🚀",
+      "rarity": "Common",
+      "beli": 5000,
+      "robux": 50
     },
     {
-      "name": "Flame",
-      "emoji": "🔥",
+      "name": "Spin",
+      "emoji": "🌀",
+      "rarity": "Common",
+      "beli": 7500,
+      "robux": 75
+    },
+    {
+      "name": "Blade",
+      "emoji": "⚔️",
+      "rarity": "Common",
+      "beli": 30000,
+      "robux": 100
+    },
+    {
+      "name": "Smoke",
+      "emoji": "💨",
+      "rarity": "Common",
+      "beli": 100000,
+      "robux": 250
+    },
+    {
+      "name": "Sand",
+      "emoji": "🏜️",
       "rarity": "Uncommon",
-      "beli": 250000,
-      "robux": 550
+      "beli": 420000,
+      "robux": 850
     },
     {
-      "name": "Rubber",
-      "emoji": "🥊",
-      "rarity": "Rare",
-      "beli": 750000,
-      "robux": 1200
+      "name": "Eagle",
+      "emoji": "🦅",
+      "rarity": "Uncommon",
+      "beli": 550000,
+      "robux": 975
     },
     {
-      "name": "Magma",
-      "emoji": "🌋",
-      "rarity": "Rare",
-      "beli": 960000,
-      "robux": 1300
+      "name": "Diamond",
+      "emoji": "💎",
+      "rarity": "Uncommon",
+      "beli": 600000,
+      "robux": 1000
     }
   ]
 }
