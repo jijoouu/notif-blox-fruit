@@ -1,6 +1,6 @@
 {
-  "updated_at": "26 Dec 2026 • 08:31:22",
-  "updated_utc": "2026-12-26T08:31:22Z",
+  "updated_at": "26 Dec 2026 • 15:09:14",
+  "updated_utc": "2026-12-26T15:09:14Z",
   "source": "Vulcan Values",
   "normal": [
     {
@@ -18,25 +18,25 @@
       "robux": 75
     },
     {
-      "name": "Bomb",
-      "emoji": "💣",
+      "name": "Blade",
+      "emoji": "⚔️",
       "rarity": "Common",
-      "beli": 80000,
-      "robux": 220
+      "beli": 30000,
+      "robux": 100
     },
     {
-      "name": "Spike",
-      "emoji": "🌵",
-      "rarity": "Common",
-      "beli": 180000,
-      "robux": 380
+      "name": "Creation",
+      "emoji": "🧱",
+      "rarity": "Legendary",
+      "beli": 1400000,
+      "robux": 1750
     },
     {
-      "name": "Flame",
-      "emoji": "🔥",
-      "rarity": "Uncommon",
-      "beli": 250000,
-      "robux": 550
+      "name": "Phoenix",
+      "emoji": "🐦‍🔥",
+      "rarity": "Legendary",
+      "beli": 1800000,
+      "robux": 2000
     }
   ],
   "mirage": [
@@ -55,18 +55,25 @@
       "robux": 75
     },
     {
-      "name": "Bomb",
-      "emoji": "💣",
+      "name": "Spring",
+      "emoji": "🪀",
       "rarity": "Common",
-      "beli": 80000,
-      "robux": 220
+      "beli": 60000,
+      "robux": 180
     },
     {
-      "name": "Flame",
-      "emoji": "🔥",
-      "rarity": "Uncommon",
-      "beli": 250000,
-      "robux": 550
+      "name": "Smoke",
+      "emoji": "💨",
+      "rarity": "Common",
+      "beli": 100000,
+      "robux": 250
+    },
+    {
+      "name": "Spike",
+      "emoji": "🌵",
+      "rarity": "Common",
+      "beli": 180000,
+      "robux": 380
     },
     {
       "name": "Ice",
@@ -76,32 +83,18 @@
       "robux": 750
     },
     {
-      "name": "Dark",
-      "emoji": "🌑",
-      "rarity": "Uncommon",
-      "beli": 500000,
-      "robux": 950
-    },
-    {
-      "name": "Magma",
-      "emoji": "🌋",
+      "name": "Rubber",
+      "emoji": "🥊",
       "rarity": "Rare",
-      "beli": 960000,
-      "robux": 1300
+      "beli": 750000,
+      "robux": 1200
     },
     {
-      "name": "Love",
-      "emoji": "💖",
-      "rarity": "Legendary",
-      "beli": 1300000,
-      "robux": 1700
-    },
-    {
-      "name": "Gravity",
-      "emoji": "☄️",
-      "rarity": "Mythical",
-      "beli": 2500000,
-      "robux": 2300
+      "name": "Ghost",
+      "emoji": "👻",
+      "rarity": "Rare",
+      "beli": 940000,
+      "robux": 1275
     }
   ]
 }
