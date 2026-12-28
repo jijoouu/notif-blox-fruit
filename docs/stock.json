@@ -1,6 +1,6 @@
 {
-  "updated_at": "27 Dec 2026 • 23:23:07",
-  "updated_utc": "2026-12-27T23:23:07Z",
+  "updated_at": "28 Dec 2026 • 02:58:07",
+  "updated_utc": "2026-12-28T02:58:07Z",
   "source": "Vulcan Values",
   "normal": [
     {
@@ -18,18 +18,11 @@
       "robux": 75
     },
     {
-      "name": "Sand",
-      "emoji": "🏜️",
-      "rarity": "Uncommon",
-      "beli": 420000,
-      "robux": 850
-    },
-    {
-      "name": "Sound",
-      "emoji": "🎵",
-      "rarity": "Legendary",
-      "beli": 1700000,
-      "robux": 1900
+      "name": "Spike",
+      "emoji": "🌵",
+      "rarity": "Common",
+      "beli": 180000,
+      "robux": 380
     }
   ],
   "mirage": [
@@ -48,39 +41,32 @@
       "robux": 75
     },
     {
-      "name": "Spring",
-      "emoji": "🪀",
+      "name": "Bomb",
+      "emoji": "💣",
       "rarity": "Common",
-      "beli": 60000,
-      "robux": 180
+      "beli": 80000,
+      "robux": 220
     },
     {
-      "name": "Smoke",
-      "emoji": "💨",
-      "rarity": "Common",
-      "beli": 100000,
-      "robux": 250
-    },
-    {
-      "name": "Dark",
-      "emoji": "🌑",
+      "name": "Flame",
+      "emoji": "🔥",
       "rarity": "Uncommon",
-      "beli": 500000,
-      "robux": 950
+      "beli": 250000,
+      "robux": 550
     },
     {
-      "name": "Light",
-      "emoji": "✨",
+      "name": "Sand",
+      "emoji": "🏜️",
+      "rarity": "Uncommon",
+      "beli": 420000,
+      "robux": 850
+    },
+    {
+      "name": "Magma",
+      "emoji": "🌋",
       "rarity": "Rare",
-      "beli": 650000,
-      "robux": 1100
-    },
-    {
-      "name": "Love",
-      "emoji": "💖",
-      "rarity": "Legendary",
-      "beli": 1300000,
-      "robux": 1700
+      "beli": 960000,
+      "robux": 1300
     },
     {
       "name": "Creation",
