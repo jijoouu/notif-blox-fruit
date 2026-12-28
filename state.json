@@ -15,12 +15,15 @@
     ]
   },
   "last_normal_sig": [
-    "Blade",
     "Light",
-    "Spike"
+    "Smoke"
   ],
   "last_mirage_sig": [
-    "Smoke"
+    "Bomb",
+    "Diamond",
+    "Flame",
+    "Smoke",
+    "Spider"
   ],
   "last_update_id": 219235902
 }
