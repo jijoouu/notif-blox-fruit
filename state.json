@@ -15,15 +15,18 @@
     ]
   },
   "last_normal_sig": [
-    "Blade",
     "Magma",
-    "Quake",
-    "T-Rex"
+    "Pain",
+    "Portal",
+    "Smoke",
+    "Spike"
   ],
   "last_mirage_sig": [
+    "Blade",
+    "Creation",
     "Dark",
-    "Flame",
-    "Light"
+    "Light",
+    "Smoke"
   ],
   "last_update_id": 219235902
 }
