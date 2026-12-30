@@ -1,6 +1,6 @@
 {
-  "updated_at": "30 Dec 2026 • 14:44:59",
-  "updated_utc": "2026-12-30T14:44:59Z",
+  "updated_at": "30 Dec 2026 • 20:54:47",
+  "updated_utc": "2026-12-30T20:54:47Z",
   "source": "Vulcan Values",
   "normal": [
     {
@@ -18,25 +18,18 @@
       "robux": 75
     },
     {
-      "name": "Spring",
-      "emoji": "🪀",
+      "name": "Smoke",
+      "emoji": "💨",
       "rarity": "Common",
-      "beli": 60000,
-      "robux": 180
+      "beli": 100000,
+      "robux": 250
     },
     {
-      "name": "Flame",
-      "emoji": "🔥",
+      "name": "Sand",
+      "emoji": "🏜️",
       "rarity": "Uncommon",
-      "beli": 250000,
-      "robux": 550
-    },
-    {
-      "name": "Light",
-      "emoji": "✨",
-      "rarity": "Rare",
-      "beli": 650000,
-      "robux": 1100
+      "beli": 420000,
+      "robux": 850
     }
   ],
   "mirage": [
@@ -55,11 +48,32 @@
       "robux": 75
     },
     {
-      "name": "Blade",
-      "emoji": "⚔️",
+      "name": "Bomb",
+      "emoji": "💣",
       "rarity": "Common",
-      "beli": 30000,
-      "robux": 100
+      "beli": 80000,
+      "robux": 220
+    },
+    {
+      "name": "Smoke",
+      "emoji": "💨",
+      "rarity": "Common",
+      "beli": 100000,
+      "robux": 250
+    },
+    {
+      "name": "Sand",
+      "emoji": "🏜️",
+      "rarity": "Uncommon",
+      "beli": 420000,
+      "robux": 850
+    },
+    {
+      "name": "Eagle",
+      "emoji": "🦅",
+      "rarity": "Uncommon",
+      "beli": 550000,
+      "robux": 975
     },
     {
       "name": "Diamond",
@@ -67,27 +81,6 @@
       "rarity": "Uncommon",
       "beli": 600000,
       "robux": 1000
-    },
-    {
-      "name": "Light",
-      "emoji": "✨",
-      "rarity": "Rare",
-      "beli": 650000,
-      "robux": 1100
-    },
-    {
-      "name": "Portal",
-      "emoji": "🌀",
-      "rarity": "Legendary",
-      "beli": 1900000,
-      "robux": 2000
-    },
-    {
-      "name": "Control",
-      "emoji": "🎛️",
-      "rarity": "Mythical",
-      "beli": 9000000,
-      "robux": 4000
     }
   ]
 }
