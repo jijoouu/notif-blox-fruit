@@ -15,14 +15,17 @@
     ]
   },
   "last_normal_sig": [
-    "Sand"
+    "Ice",
+    "Smoke",
+    "Spider",
+    "Spike"
   ],
   "last_mirage_sig": [
     "Blade",
-    "Quake",
+    "Flame",
+    "Gas",
     "Rubber",
-    "Spring",
-    "T-Rex"
+    "Spike"
   ],
   "last_update_id": 219235902
 }
