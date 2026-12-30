@@ -1,6 +1,6 @@
 {
-  "updated_at": "29 Dec 2026 • 19:04:51",
-  "updated_utc": "2026-12-29T19:04:51Z",
+  "updated_at": "30 Dec 2026 • 00:24:06",
+  "updated_utc": "2026-12-30T00:24:06Z",
   "source": "Vulcan Values",
   "normal": [
     {
@@ -18,53 +18,11 @@
       "robux": 75
     },
     {
-      "name": "Bomb",
-      "emoji": "💣",
-      "rarity": "Common",
-      "beli": 80000,
-      "robux": 220
-    },
-    {
-      "name": "Smoke",
-      "emoji": "💨",
-      "rarity": "Common",
-      "beli": 100000,
-      "robux": 250
-    },
-    {
-      "name": "Dark",
-      "emoji": "🌑",
+      "name": "Sand",
+      "emoji": "🏜️",
       "rarity": "Uncommon",
-      "beli": 500000,
-      "robux": 950
-    },
-    {
-      "name": "Light",
-      "emoji": "✨",
-      "rarity": "Rare",
-      "beli": 650000,
-      "robux": 1100
-    },
-    {
-      "name": "Rubber",
-      "emoji": "🥊",
-      "rarity": "Rare",
-      "beli": 750000,
-      "robux": 1200
-    },
-    {
-      "name": "Ghost",
-      "emoji": "👻",
-      "rarity": "Rare",
-      "beli": 940000,
-      "robux": 1275
-    },
-    {
-      "name": "Creation",
-      "emoji": "🧱",
-      "rarity": "Legendary",
-      "beli": 1400000,
-      "robux": 1750
+      "beli": 420000,
+      "robux": 850
     }
   ],
   "mirage": [
@@ -83,25 +41,25 @@
       "robux": 75
     },
     {
-      "name": "Bomb",
-      "emoji": "💣",
+      "name": "Blade",
+      "emoji": "⚔️",
       "rarity": "Common",
-      "beli": 80000,
-      "robux": 220
+      "beli": 30000,
+      "robux": 100
     },
     {
-      "name": "Flame",
-      "emoji": "🔥",
-      "rarity": "Uncommon",
-      "beli": 250000,
-      "robux": 550
+      "name": "Spring",
+      "emoji": "🪀",
+      "rarity": "Common",
+      "beli": 60000,
+      "robux": 180
     },
     {
-      "name": "Light",
-      "emoji": "✨",
+      "name": "Rubber",
+      "emoji": "🥊",
       "rarity": "Rare",
-      "beli": 650000,
-      "robux": 1100
+      "beli": 750000,
+      "robux": 1200
     },
     {
       "name": "Quake",
@@ -111,11 +69,11 @@
       "robux": 1500
     },
     {
-      "name": "Portal",
-      "emoji": "🌀",
-      "rarity": "Legendary",
-      "beli": 1900000,
-      "robux": 2000
+      "name": "T-Rex",
+      "emoji": "🦖",
+      "rarity": "Mythical",
+      "beli": 2700000,
+      "robux": 2350
     }
   ]
 }
