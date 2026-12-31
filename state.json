@@ -15,15 +15,16 @@
     ]
   },
   "last_normal_sig": [
-    "Sand",
-    "Smoke"
+    "Flame",
+    "Ice",
+    "Rubber"
   ],
   "last_mirage_sig": [
-    "Bomb",
-    "Diamond",
-    "Eagle",
-    "Sand",
-    "Smoke"
+    "Buddha",
+    "Flame",
+    "Light",
+    "Quake",
+    "Sound"
   ],
   "last_update_id": 219235902
 }
